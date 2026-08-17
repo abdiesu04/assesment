@@ -163,9 +163,13 @@ headroom is for the agent's own experiments, and the CPU count matters only in t
 performance channel measures a conforming implementation on the same machine in the same run, so
 the budget cannot be skewed by how fast the host is.
 
-Verified end to end in this image layout: the reference solution scores 100/100 on four
-independent corpus seeds, in 103 to 115 seconds of verifier time; the untouched starting state
-scores 0/100.
+Verified by building this image and running the trial the way the harness does, not just in a
+simulated layout: python:3.11-slim resolves to Python 3.11.16, the image builds with no BuildKit
+specific syntax, and with networking disabled, 4 CPUs, 8 GiB of memory and tests/ and solution/
+mounted read only, the untouched starting state scores 0/100 and exits non-zero while the reference
+solution scores 100/100 and exits 0. Verifier time is 103 to 115 seconds per run across seven
+corpus seeds; inside the container the timed channel measured the reference at 2.6 to 12.8 seconds
+per registry against budgets of 10.6 to 51.1 seconds.
 ```
 
 ---
@@ -289,10 +293,12 @@ each name in turn yields the unique greatest solution, provided each feasibility
 answered by a complete solver. Closure exactness then comes for free - an unsupported package could
 be dropped, which would be lexicographically better, so the greatest solution never contains one.
 
-Evidence the oracle reaches full reward: 100/100 on four independent corpus seeds, in 103 to 115
-seconds of verifier time. Independently of the harness, the reference agrees with an exhaustive
-enumerator that shares no code with it on 32,000 generated registries (small and 9-to-20 package),
-and on all 20 hand-built registries and 75 hand-written query expectations.
+Evidence the oracle reaches full reward: 100/100 on seven independent corpus seeds, in 103 to 115
+seconds of verifier time, including a run inside a container built from environment/Dockerfile with
+networking disabled and tests/ and solution/ mounted read only. Independently of the harness, the
+reference agrees with an exhaustive enumerator that shares no code with it on 32,000 generated
+registries (small and 9-to-20 package), and on all 20 hand-built registries and 75 hand-written
+query expectations.
 ```
 
 ---

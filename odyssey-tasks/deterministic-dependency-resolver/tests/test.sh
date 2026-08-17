@@ -13,9 +13,11 @@ cd "$HERE"
 export PYTHONDONTWRITEBYTECODE=0
 export ODYSSEY_APP_DIR="${ODYSSEY_APP_DIR:-/app}"
 
-REPORT="$HERE/odyssey_report.json"
+# The grader writes its report to the first of these it can. tests/ is often mounted
+# read only, so the report is looked for in the same order rather than assumed here.
+REPORT_CANDIDATES="$HERE/odyssey_report.json /logs/odyssey_report.json /tmp/odyssey_report.json"
 # Never let a report from an earlier run stand in for this one.
-rm -f "$REPORT"
+for candidate in $REPORT_CANDIDATES; do rm -f "$candidate" 2>/dev/null || true; done
 
 if python3 -c "import pytest" >/dev/null 2>&1; then
     python3 -m pytest -s -q --no-header -p no:cacheprovider test_odyssey.py
@@ -26,9 +28,17 @@ else
     PYTEST_STATUS=$?
 fi
 
-if [ ! -f "$REPORT" ]; then
-    echo "the grader did not produce $REPORT, so it did not finish assembling or" >&2
-    echo "running the corpus; this is a grader fault rather than a failed attempt" >&2
+REPORT=""
+for candidate in $REPORT_CANDIDATES; do
+    if [ -f "$candidate" ]; then
+        REPORT="$candidate"
+        break
+    fi
+done
+
+if [ -z "$REPORT" ]; then
+    echo "the grader produced no report, so it did not finish assembling or running" >&2
+    echo "the corpus; this is a grader fault rather than a failed attempt" >&2
     exit "${PYTEST_STATUS:-1}"
 fi
 

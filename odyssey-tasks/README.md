@@ -51,8 +51,14 @@ deterministic-dependency-resolver/
 
 ## Reproducing the validation
 
-No Docker is needed to exercise the verifier: point `ODYSSEY_APP_DIR` at a directory laid out like
-`/app`.
+`./trial.sh` runs the real thing end to end from the packed archive: unpack, build
+`environment/Dockerfile`, then a nop run and an oracle run in containers with networking disabled,
+the resources `task.toml` declares, and `tests/` and `solution/` mounted read only. It asserts the
+nop floors at 0/100 with a non-zero exit and the oracle reaches 100/100 with exit 0. It uses
+`podman` (no daemon needed); `sudo apt-get install -y podman` is enough.
+
+Without a container runtime you can still exercise the verifier by pointing `ODYSSEY_APP_DIR` at a
+directory laid out like `/app`.
 
 ```bash
 # oracle: expect 100/100

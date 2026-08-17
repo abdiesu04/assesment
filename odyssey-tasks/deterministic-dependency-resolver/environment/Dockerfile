@@ -20,15 +20,9 @@ COPY . /app
 
 # Fail the build rather than the task if the shipped corpus is malformed, and warm
 # the bytecode cache so the first timed run does not pay for compilation.
-RUN python3 - <<'PY'
-import glob
-import json
-
-for path in sorted(glob.glob("/app/examples/**/*.json", recursive=True)):
-    with open(path, encoding="utf-8") as handle:
-        json.load(handle)
-print("examples: %d JSON documents parsed" % len(glob.glob("/app/examples/**/*.json", recursive=True)))
-PY
+# Written without a heredoc on purpose: heredocs in a Dockerfile need BuildKit, and
+# a builder without it parses their body as instructions and fails the build.
+RUN python3 -c "import glob, json; paths = sorted(glob.glob('/app/examples/**/*.json', recursive=True)); [json.load(open(path, encoding='utf-8')) for path in paths]; print('examples: %d JSON documents parsed' % len(paths))"
 RUN python3 -m compileall -q /app/depsolve /app/public_tools /app/tests_public
 RUN if python3 -m depsolve >/dev/null 2>&1; then \
         echo "the skeleton must not exit 0; the starting state has to score nothing" >&2; \

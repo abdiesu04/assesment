@@ -13,6 +13,10 @@ cd "$HERE"
 export PYTHONDONTWRITEBYTECODE=0
 export ODYSSEY_APP_DIR="${ODYSSEY_APP_DIR:-/app}"
 
+REPORT="$HERE/odyssey_report.json"
+# Never let a report from an earlier run stand in for this one.
+rm -f "$REPORT"
+
 if python3 -c "import pytest" >/dev/null 2>&1; then
     python3 -m pytest -s -q --no-header -p no:cacheprovider test_odyssey.py
     PYTEST_STATUS=$?
@@ -22,9 +26,9 @@ else
     PYTEST_STATUS=$?
 fi
 
-REPORT="$HERE/odyssey_report.json"
 if [ ! -f "$REPORT" ]; then
-    echo "the grader did not produce $REPORT; treating this as a failed run" >&2
+    echo "the grader did not produce $REPORT, so it did not finish assembling or" >&2
+    echo "running the corpus; this is a grader fault rather than a failed attempt" >&2
     exit "${PYTEST_STATUS:-1}"
 fi
 

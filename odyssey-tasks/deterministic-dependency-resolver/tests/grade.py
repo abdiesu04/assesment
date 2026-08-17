@@ -49,6 +49,9 @@ PERF_TIMEOUT = 90
 PERF_FLOOR_SECONDS = 8.0
 PERF_FACTOR = 4.0
 PERF_REFERENCE_CEILING = 14.0
+# Anything past the ceiling is discarded during corpus construction, so there is
+# no reason to wait longer than that plus a margin for a pathological instance.
+PERF_REFERENCE_TIMEOUT = 20
 GLOBAL_DEADLINE_SECONDS = float(os.environ.get("ODYSSEY_DEADLINE", "3000"))
 
 QUERIES_PER_GROUP = 10
@@ -328,28 +331,53 @@ def _build_unsat(rng, wanted):
 
 
 def _build_performance(rng, wanted, workspace, log):
+    """Keep only instances a conforming implementation resolves comfortably.
+
+    Generated registries have a long tail: once in a while the search on one is
+    far more expensive than the median. Such an instance is discarded rather than
+    graded, so the verifier's own budget stays predictable and the timing bound
+    stays meaningful. A reference that *crashes*, on the other hand, is a grader
+    fault and says so.
+    """
     accepted = []
     attempts = 0
-    while len(accepted) < wanted and attempts < wanted * 6:
+    slow = 0
+    while len(accepted) < wanted and attempts < wanted * 4:
         attempts += 1
         document = generate.make_large(rng)
         path = workspace.write("large", document)
-        outcome = run_reference("solve", path, PERF_TIMEOUT)
-        if outcome.timed_out or outcome.returncode != 0:
-            raise InfraError("the reference failed on a generated large instance")
+        outcome = run_reference("solve", path, PERF_REFERENCE_TIMEOUT)
+        if outcome.timed_out:
+            slow += 1
+            log(
+                "  discarded a large instance: the reference did not finish inside %ds"
+                % (PERF_REFERENCE_TIMEOUT,)
+            )
+            continue
+        if outcome.returncode != 0:
+            raise InfraError(
+                "the reference exited %s on %s: %s"
+                % (outcome.returncode, path, outcome.tail or "no stderr")
+            )
         payload = parse_document(outcome)
         if payload.get("status") != "ok":
             continue
         if outcome.seconds > PERF_REFERENCE_CEILING:
+            slow += 1
             log(
-                "  skipped a large instance: the reference needed %.1fs"
+                "  discarded a large instance: the reference needed %.1fs"
                 % (outcome.seconds,)
             )
             continue
         accepted.append((path, payload["solution"], outcome.seconds,
                          len(document["packages"])))
     if len(accepted) < wanted:
-        raise InfraError("could not synthesise enough large instances")
+        raise InfraError(
+            "only %d of %d large instances were usable in %d attempts"
+            % (len(accepted), wanted, attempts)
+        )
+    if slow:
+        log("  discarded %d large instances as too slow to time fairly" % (slow,))
     return accepted
 
 

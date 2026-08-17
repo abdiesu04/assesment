@@ -9,13 +9,11 @@ planted one - finding it still requires solving the instance.
 
 from __future__ import annotations
 
-import random
-
 __all__ = [
     "make_small",
     "make_medium",
     "make_unsat",
-    "make_hard",
+    "make_large",
     "make_query_document",
 ]
 

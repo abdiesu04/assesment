@@ -399,7 +399,7 @@ verdicts.
 80 is reachable only by an implementation that is right about all three parts of the objective. The
 two channels that a partially correct resolver loses first - the 12 timed registries and the 20
 refutations - are 32 checks between them, so failing either wholesale puts the run below the bar
-even with everything else perfect. Every measured near-miss implementation lands at 76 or lower;
+even with everything else perfect. Every measured near-miss implementation lands at 77 or lower;
 the reference lands at 100 on independent corpus seeds.
 ```
 

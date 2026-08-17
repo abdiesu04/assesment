@@ -60,19 +60,19 @@ PY
 
 mkdir -p "$OUT_DIR"
 
-# The upload form names the required paths root-relative (task.toml, instruction.md,
-# environment/, tests/, solution/), so the archive to upload puts them at the root.
-# The variant that wraps them in a task directory is kept alongside it in case an
-# inspector expects the directory form instead.
-BUNDLE="$OUT_DIR/deterministic-dependency-resolver.zip"
-NESTED="$OUT_DIR/deterministic-dependency-resolver-nested.zip"
-rm -f "$BUNDLE" "$NESTED"
-(cd "$TASK_DIR" && zip -q -r -X "$BUNDLE" . \
+# Inspection wants the required paths inside a single task directory, the way the
+# authoring guide's tree shows them, and rejects an archive that puts them at the
+# root ("required file missing", 17 Aug 2026). The nested archive is therefore the
+# one to upload; the flat one is kept only as a fallback.
+BUNDLE="$OUT_DIR/deterministic-dependency-resolver-nested.zip"
+FLAT="$OUT_DIR/deterministic-dependency-resolver-flat.zip"
+rm -f "$BUNDLE" "$FLAT" "$OUT_DIR/deterministic-dependency-resolver.zip"
+(cd "$TASK_DIR/.." && zip -q -r -X "$BUNDLE" "$(basename "$TASK_DIR")" \
+    -x '*__pycache__/*' -x '*.pyc' -x '*.DS_Store' -x '*/odyssey_report.json')
+(cd "$TASK_DIR" && zip -q -r -X "$FLAT" . \
     -x '*__pycache__/*' -x '*.pyc' -x '*.DS_Store' -x './odyssey_report.json')
-(cd "$TASK_DIR/.." && zip -q -r -X "$NESTED" "$(basename "$TASK_DIR")" \
-    -x '*__pycache__/*' -x '*.pyc' -x '*.DS_Store')
 
-python3 - "$BUNDLE" "$NESTED" <<'PY'
+python3 - "$BUNDLE" "$FLAT" <<'PY'
 import sys
 import zipfile
 
@@ -108,3 +108,4 @@ for path in sys.argv[1:]:
         raise SystemExit("bundle %s is not shippable" % path)
 PY
 echo "upload $BUNDLE"
+echo "(fallback, root-level layout: $FLAT)"

@@ -7,7 +7,11 @@ solution.
 
 * `SUBMISSION.md` - the text for every field of the draft form, plus the resource and network
   settings to enter.
-* `dist/deterministic-dependency-resolver.zip` - the bundle to upload.
+* `dist/deterministic-dependency-resolver-nested.zip` - **the bundle to upload**. Inspection wants
+  the required paths inside a single task directory, the way the authoring guide's tree shows them;
+  an archive with them at the root was rejected with "required file missing" on 17 Aug 2026.
+  `dist/deterministic-dependency-resolver-flat.zip` is that root-level layout, kept only as a
+  fallback.
 * `./build_bundle.sh` - regenerate and repack. Run it after any edit.
 
 ## Layout

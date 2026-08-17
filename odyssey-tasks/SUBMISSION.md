@@ -1,7 +1,9 @@
 # Odyssey submission - deterministic dependency resolver
 
 Copy each block below into the matching field of the draft form, then upload
-`dist/deterministic-dependency-resolver.zip` through the signed upload URL.
+`dist/deterministic-dependency-resolver-nested.zip` through the signed upload URL. That archive
+wraps the task in a single directory; inspection rejected the otherwise identical archive that
+placed the required paths at the root.
 
 Rebuild the bundle with `./build_bundle.sh` after any edit: it regenerates
 `instruction.md` and `environment/SPEC.md` from `spec_body.md`, refreshes the grader's sealed copy

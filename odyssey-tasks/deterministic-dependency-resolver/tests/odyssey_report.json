@@ -1,0 +1,739 @@
+{
+  "binary_success": false,
+  "channels": {
+    "curated": {
+      "passed": 8,
+      "total": 10
+    },
+    "performance": {
+      "passed": 0,
+      "total": 12
+    },
+    "resolve_medium": {
+      "passed": 11,
+      "total": 20
+    },
+    "resolve_small": {
+      "passed": 12,
+      "total": 15
+    },
+    "robustness": {
+      "passed": 7,
+      "total": 8
+    },
+    "unsat_proofs": {
+      "passed": 20,
+      "total": 20
+    },
+    "versions": {
+      "passed": 15,
+      "total": 15
+    }
+  },
+  "passed": 73,
+  "results": [
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/grammar-00",
+      "passed": true,
+      "seconds": 0.028
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/grammar-01",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/grammar-02",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/grammar-03",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/grammar-04",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/ranges-05",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/ranges-06",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/ranges-07",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/ranges-08",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/ranges-09",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/prerelease-10",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/prerelease-11",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/prerelease-12",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/prerelease-13",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "versions",
+      "detail": "ok",
+      "id": "versions/prerelease-14",
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "channel": "robustness",
+      "detail": "ok",
+      "id": "robustness/malformed-json",
+      "passed": true,
+      "seconds": 0.036
+    },
+    {
+      "channel": "robustness",
+      "detail": "ok",
+      "id": "robustness/bad-version",
+      "passed": true,
+      "seconds": 0.035
+    },
+    {
+      "channel": "robustness",
+      "detail": "ok",
+      "id": "robustness/bad-constraint",
+      "passed": true,
+      "seconds": 0.034
+    },
+    {
+      "channel": "robustness",
+      "detail": "ok",
+      "id": "robustness/reserved-name",
+      "passed": true,
+      "seconds": 0.034
+    },
+    {
+      "channel": "robustness",
+      "detail": "ok",
+      "id": "robustness/empty-root",
+      "passed": true,
+      "seconds": 0.017
+    },
+    {
+      "channel": "robustness",
+      "detail": "ok",
+      "id": "robustness/missing-root-dependency",
+      "passed": true,
+      "seconds": 0.017
+    },
+    {
+      "channel": "robustness",
+      "detail": "solution differs: missing willow-yaml, zephyr-time; wrong async-yaml=1.3.1 (expected 1.3.3); lumen-crypto=2.2.0 (expected 2.3.3)",
+      "id": "robustness/determinism",
+      "passed": false,
+      "seconds": 0.076
+    },
+    {
+      "channel": "robustness",
+      "detail": "ok",
+      "id": "robustness/clean-stdout",
+      "passed": true,
+      "seconds": 0.017
+    },
+    {
+      "channel": "curated",
+      "detail": "absence-beats-newer: solution differs: unexpected alpha-core; wrong zephyr-log=1.1.0 (expected 1.0.0)",
+      "id": "curated/absence-beats-newer+absence-infeasible",
+      "passed": false,
+      "seconds": 0.018
+    },
+    {
+      "channel": "curated",
+      "detail": "alphabetical-tension: solution differs: wrong amber-lib=1.0.0 (expected 1.1.0); zenith-app=1.1.0 (expected 1.0.0)",
+      "id": "curated/alphabetical-tension+prerelease-gated-out",
+      "passed": false,
+      "seconds": 0.018
+    },
+    {
+      "channel": "curated",
+      "detail": "ok",
+      "id": "curated/prerelease-wrong-core+prerelease-opened",
+      "passed": true,
+      "seconds": 0.035
+    },
+    {
+      "channel": "curated",
+      "detail": "ok",
+      "id": "curated/star-excludes-prerelease+caret-zero-minor",
+      "passed": true,
+      "seconds": 0.035
+    },
+    {
+      "channel": "curated",
+      "detail": "ok",
+      "id": "curated/caret-zero-zero+tilde-bound",
+      "passed": true,
+      "seconds": 0.035
+    },
+    {
+      "channel": "curated",
+      "detail": "ok",
+      "id": "curated/union-picks-highest-branch+unknown-dependency-skipped",
+      "passed": true,
+      "seconds": 0.035
+    },
+    {
+      "channel": "curated",
+      "detail": "ok",
+      "id": "curated/unknown-dependency-fatal+closure-is-exact",
+      "passed": true,
+      "seconds": 0.035
+    },
+    {
+      "channel": "curated",
+      "detail": "ok",
+      "id": "curated/diamond-conflict+backtrack-to-older-pair",
+      "passed": true,
+      "seconds": 0.035
+    },
+    {
+      "channel": "curated",
+      "detail": "ok",
+      "id": "curated/self-dependency+empty-root",
+      "passed": true,
+      "seconds": 0.035
+    },
+    {
+      "channel": "curated",
+      "detail": "ok",
+      "id": "curated/cycle+exhaustive-exclusion",
+      "passed": true,
+      "seconds": 0.035
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "ok",
+      "id": "resolve_small/00-unsat-4pkg",
+      "passed": true,
+      "seconds": 0.018
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "solution differs: unexpected marble-sync; wrong onyx-utf8=2.2.4 (expected 2.2.1)",
+      "id": "resolve_small/01-sat-5pkg",
+      "passed": false,
+      "seconds": 0.018
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "ok",
+      "id": "resolve_small/02-unsat-4pkg",
+      "passed": true,
+      "seconds": 0.018
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "ok",
+      "id": "resolve_small/03-sat-6pkg",
+      "passed": true,
+      "seconds": 0.019
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "ok",
+      "id": "resolve_small/04-unsat-5pkg",
+      "passed": true,
+      "seconds": 0.018
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "ok",
+      "id": "resolve_small/05-sat-7pkg",
+      "passed": true,
+      "seconds": 0.019
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "ok",
+      "id": "resolve_small/06-unsat-4pkg",
+      "passed": true,
+      "seconds": 0.018
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "ok",
+      "id": "resolve_small/07-unsat-5pkg",
+      "passed": true,
+      "seconds": 0.018
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "ok",
+      "id": "resolve_small/08-unsat-6pkg",
+      "passed": true,
+      "seconds": 0.019
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "ok",
+      "id": "resolve_small/09-unsat-5pkg",
+      "passed": true,
+      "seconds": 0.018
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "ok",
+      "id": "resolve_small/10-sat-6pkg",
+      "passed": true,
+      "seconds": 0.018
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "ok",
+      "id": "resolve_small/11-sat-5pkg",
+      "passed": true,
+      "seconds": 0.019
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "solution differs: unexpected ember-text; wrong harbor-time=1.2.1 (expected 1.2.0)",
+      "id": "resolve_small/12-sat-7pkg",
+      "passed": false,
+      "seconds": 0.019
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "solution differs: unexpected delta-config, kestrel-cache, ripple-utf8, sable-http; wrong yarrow-serde=0.3.0 (expected 0.1.0)",
+      "id": "resolve_small/13-sat-5pkg",
+      "passed": false,
+      "seconds": 0.018
+    },
+    {
+      "channel": "resolve_small",
+      "detail": "ok",
+      "id": "resolve_small/14-unsat-4pkg",
+      "passed": true,
+      "seconds": 0.019
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "ok",
+      "id": "resolve_medium/00-unsat-19pkg",
+      "passed": true,
+      "seconds": 0.021
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "ok",
+      "id": "resolve_medium/01-sat-30pkg",
+      "passed": true,
+      "seconds": 0.025
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "solution differs: missing indigo-stream, kestrel-queue, onyx-crypto, quartz-graph; unexpected delta-pool, indigo-utf8, marble-yaml; wrong fluent-sched=3.3.5 (expected 3.3.3)",
+      "id": "resolve_medium/02-sat-39pkg",
+      "passed": false,
+      "seconds": 0.028
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "ok",
+      "id": "resolve_medium/03-sat-23pkg",
+      "passed": true,
+      "seconds": 0.021
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "ok",
+      "id": "resolve_medium/04-unsat-18pkg",
+      "passed": true,
+      "seconds": 0.02
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "ok",
+      "id": "resolve_medium/05-unsat-26pkg",
+      "passed": true,
+      "seconds": 0.022
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "solution differs: missing granite-utf8; unexpected blaze-config, canvas-codec; wrong bright-runtime=1.2.2 (expected 1.3.3)",
+      "id": "resolve_medium/06-sat-26pkg",
+      "passed": false,
+      "seconds": 0.022
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "ok",
+      "id": "resolve_medium/07-sat-22pkg",
+      "passed": true,
+      "seconds": 0.021
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "solution differs: missing zephyr-net; unexpected delta-serde, indigo-time; wrong blaze-serde=1.5.0 (expected 1.5.6)",
+      "id": "resolve_medium/08-sat-45pkg",
+      "passed": false,
+      "seconds": 0.029
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "ok",
+      "id": "resolve_medium/09-sat-26pkg",
+      "passed": true,
+      "seconds": 0.021
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "solution differs: missing tundra-math, verdant-serde; unexpected harbor-graph, jasper-math, marble-graph; wrong blaze-sched=1.4.0 (expected 1.4.7); cobalt-graph=2.3.6 (expected 2.3.9); pebble-crypto=3.5.0 (expected 3.4.0); pebble-yaml=1.3.2 (expected 1.3.5)",
+      "id": "resolve_medium/10-sat-25pkg",
+      "passed": false,
+      "seconds": 0.024
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "solution differs: missing nimbus-http, onyx-json, pebble-config, xenon-yaml; unexpected bright-config, ember-utf8, granite-parse, jasper-graph; wrong cobalt-utf8=1.2.4 (expected 1.6.2); lumen-json=1.1.10 (expected 1.2.0); verdant-serde=1.1.4 (expected 1.1.1)",
+      "id": "resolve_medium/11-sat-40pkg",
+      "passed": false,
+      "seconds": 0.029
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "solution differs: missing lumen-time, yarrow-stream; wrong async-io=1.3.0 (expected 1.3.3); ember-serde=2.4.0 (expected 2.5.4); granite-config=2.3.3 (expected 3.0.0); granite-pool=0.1.5 (expected 0.1.3)",
+      "id": "resolve_medium/12-sat-28pkg",
+      "passed": false,
+      "seconds": 0.026
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "ok",
+      "id": "resolve_medium/13-sat-22pkg",
+      "passed": true,
+      "seconds": 0.02
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "solution differs: missing xenon-core, xenon-sched; unexpected delta-http, pebble-json; wrong ember-utf8=3.0.3 (expected 3.2.2); ripple-queue=1.5.0 (expected 1.3.3); verdant-math=4.0.2 (expected 3.2.0)",
+      "id": "resolve_medium/14-sat-26pkg",
+      "passed": false,
+      "seconds": 0.024
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "ok",
+      "id": "resolve_medium/15-unsat-25pkg",
+      "passed": true,
+      "seconds": 0.021
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "solution differs: missing blaze-http, ember-sync, kestrel-sync, onyx-graph; unexpected canvas-io; wrong async-cache=1.5.6 (expected 3.0.2); bright-sched=2.5.0 (expected 2.0.0); willow-graph=1.3.8 (expected 1.3.3)",
+      "id": "resolve_medium/16-sat-45pkg",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "ok",
+      "id": "resolve_medium/17-unsat-27pkg",
+      "passed": true,
+      "seconds": 0.021
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "ok",
+      "id": "resolve_medium/18-unsat-19pkg",
+      "passed": true,
+      "seconds": 0.02
+    },
+    {
+      "channel": "resolve_medium",
+      "detail": "solution differs: missing ripple-json, verdant-sync; unexpected jasper-core; wrong marble-json=2.0.2 (expected 2.0.2-rc)",
+      "id": "resolve_medium/19-sat-18pkg",
+      "passed": false,
+      "seconds": 0.02
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/00-6pkg",
+      "passed": true,
+      "seconds": 0.019
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/01-5pkg",
+      "passed": true,
+      "seconds": 0.019
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/02-5pkg",
+      "passed": true,
+      "seconds": 0.019
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/03-9pkg",
+      "passed": true,
+      "seconds": 0.027
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/04-24pkg",
+      "passed": true,
+      "seconds": 0.021
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/05-5pkg",
+      "passed": true,
+      "seconds": 0.018
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/06-8pkg",
+      "passed": true,
+      "seconds": 0.022
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/07-10pkg",
+      "passed": true,
+      "seconds": 0.094
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/08-12pkg",
+      "passed": true,
+      "seconds": 0.155
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/09-24pkg",
+      "passed": true,
+      "seconds": 0.021
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/10-21pkg",
+      "passed": true,
+      "seconds": 0.021
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/11-7pkg",
+      "passed": true,
+      "seconds": 0.024
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/12-8pkg",
+      "passed": true,
+      "seconds": 0.049
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/13-10pkg",
+      "passed": true,
+      "seconds": 0.022
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/14-7pkg",
+      "passed": true,
+      "seconds": 0.029
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/15-5pkg",
+      "passed": true,
+      "seconds": 0.019
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/16-17pkg",
+      "passed": true,
+      "seconds": 0.02
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/17-20pkg",
+      "passed": true,
+      "seconds": 0.021
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/18-4pkg",
+      "passed": true,
+      "seconds": 0.018
+    },
+    {
+      "channel": "unsat_proofs",
+      "detail": "ok",
+      "id": "unsat_proofs/19-26pkg",
+      "passed": true,
+      "seconds": 0.021
+    },
+    {
+      "channel": "performance",
+      "detail": "solution differs: missing blaze-serde-log, bright-net-math, canvas-json-cache, delta-math-fmt; unexpected async-cache-math, async-fmt-log, async-graph-cache, async-io-json; wrong async-sched-codec=2.5.5 (expected 2.5.8); blaze-fmt-fmt=2.0.0 (expected 2.6.2); bright-math-cache=2.0.2 (expected 2.1.0); cobalt-cache-math=1.2.1 (expected 1.4.2)",
+      "id": "performance/00-1381pkg-36s",
+      "passed": false,
+      "seconds": 8.227
+    },
+    {
+      "channel": "performance",
+      "detail": "solution differs: missing canvas-parse-crypto, cobalt-time-codec, delta-http-math, delta-pool-http; unexpected async-core-core, async-pool-io, bright-stream-fmt, canvas-log-log; wrong blaze-time-parse=0.2.6 (expected 0.4.2); bright-runtime-log=1.3.5 (expected 1.5.3); canvas-pool-log=1.1.0 (expected 1.1.5); cobalt-core-config=1.0.5 (expected 1.4.0)",
+      "id": "performance/01-933pkg-17s",
+      "passed": false,
+      "seconds": 3.551
+    },
+    {
+      "channel": "performance",
+      "detail": "solution differs: missing blaze-codec-log, bright-parse-fmt, bright-runtime-net, cobalt-pool-http; unexpected async-trace-cache, blaze-http, blaze-io-graph, blaze-trace-json; wrong async-sync-io=0.5.0 (expected 0.7.0); blaze-pool-log=3.2.0 (expected 3.3.0); blaze-utf8-parse=4.0.0 (expected 2.0.5); bright-fmt-io=1.2.3 (expected 1.3.2)",
+      "id": "performance/02-730pkg-9s",
+      "passed": false,
+      "seconds": 2.107
+    },
+    {
+      "channel": "performance",
+      "detail": "solution differs: missing cobalt-sync-crypto, granite-serde-fmt, harbor-utf8-log, kestrel-crypto-config; unexpected async-codec-parse, blaze-codec-graph, blaze-crypto-graph, blaze-runtime; wrong async-sched-parse=1.3.4 (expected 1.5.0); blaze-stream-json=1.3.3 (expected 1.4.0); canvas-parse-crypto=1.6.3 (expected 2.2.0); cobalt-io-cache=1.7.0 (expected 1.7.4)",
+      "id": "performance/03-1459pkg-35s",
+      "passed": false,
+      "seconds": 8.607
+    },
+    {
+      "channel": "performance",
+      "detail": "solution differs: missing blaze-serde-graph, canvas-crypto-config, cobalt-codec-crypto, cobalt-log-crypto; unexpected async-crypto-config, async-log-json, async-queue-config, blaze-crypto; wrong async-core-core=1.0.0 (expected 1.0.4); async-parse-core=0.1.0 (expected 0.1.5); bright-io-parse=2.2.3 (expected 2.4.0); bright-sync-log=3.3.2 (expected 3.3.6)",
+      "id": "performance/04-1147pkg-23s",
+      "passed": false,
+      "seconds": 5.07
+    },
+    {
+      "channel": "performance",
+      "detail": "solution differs: missing delta-cache-crypto, ember-crypto-io, granite-serde-log, granite-stream-codec; unexpected async-codec-http, async-io, blaze-io-config, blaze-net-net; wrong blaze-sync-config=0.2.0 (expected 0.2.2); bright-cache-config=5.1.0 (expected 3.2.0); canvas-queue-math=0.3.6 (expected 0.3.5); cobalt-core-log=2.5.0 (expected 2.7.0)",
+      "id": "performance/05-1288pkg-22s",
+      "passed": false,
+      "seconds": 6.136
+    },
+    {
+      "channel": "performance",
+      "detail": "solution differs: missing canvas-stream-core, delta-sched-math, granite-sched-core, indigo-codec-json; unexpected async-crypto-config, async-json-net, async-pool-fmt, async-runtime-core; wrong async-parse-json=1.3.3 (expected 2.0.6); async-sync-crypto=3.0.4 (expected 3.0.7); bright-utf8=1.3.3 (expected 1.3.7); canvas-core-codec=4.0.0 (expected 4.0.3)",
+      "id": "performance/06-1479pkg-27s",
+      "passed": false,
+      "seconds": 8.468
+    },
+    {
+      "channel": "performance",
+      "detail": "solution differs: missing bright-pool-http, bright-serde-fmt, canvas-cache-crypto, cobalt-config-fmt; unexpected async-codec-math, async-config-cache, async-config-config, async-io-codec; wrong async-serde-http=0.3.0 (expected 0.1.1); blaze-net-json=1.4.2 (expected 1.8.3); bright-json-fmt=1.4.0 (expected 1.7.0); bright-time-fmt=2.0.0 (expected 3.0.2)",
+      "id": "performance/07-1307pkg-42s",
+      "passed": false,
+      "seconds": 8.635
+    },
+    {
+      "channel": "performance",
+      "detail": "solution differs: missing cobalt-http-math, delta-pool-json, ember-parse-graph, fluent-codec-parse; unexpected async-cache-codec, async-core-codec, async-log-parse, async-queue-math; wrong async-time-fmt=3.6.6 (expected 3.9.0); bright-codec-core=1.0.1 (expected 1.3.3); bright-core-math=1.0.8 (expected 2.0.2); bright-core-parse=0.0.0 (expected 0.0.6)",
+      "id": "performance/08-1063pkg-20s",
+      "passed": false,
+      "seconds": 4.861
+    },
+    {
+      "channel": "performance",
+      "detail": "solution differs: missing cobalt-crypto-http, cobalt-queue-graph, cobalt-text-math, ember-config-graph; unexpected async-fmt-log, async-math-fmt, async-pool-graph, async-text-http; wrong async-log-io=3.4.3 (expected 3.4.8); async-runtime=1.1.5 (expected 2.4.0); blaze-log-fmt=0.2.3 (expected 2.5.0); blaze-pool-math=1.9.0 (expected 1.10.0)",
+      "id": "performance/09-1113pkg-24s",
+      "passed": false,
+      "seconds": 5.186
+    },
+    {
+      "channel": "performance",
+      "detail": "solution differs: missing bright-log-parse, delta-sched-http, ember-cache-json, fluent-json-fmt; unexpected async-codec-config, async-io-net, async-runtime-codec, blaze-core-crypto; wrong bright-io-fmt=1.1.5 (expected 1.1.4); canvas-sched-http=4.0.0 (expected 4.0.1); cobalt-fmt-parse=1.4.0 (expected 1.4.4); delta-queue-parse=2.0.0 (expected 1.1.1)",
+      "id": "performance/10-791pkg-8s",
+      "passed": false,
+      "seconds": 2.037
+    },
+    {
+      "channel": "performance",
+      "detail": "solution differs: missing ember-serde-io, harbor-net-http, marble-time-config, nimbus-stream-crypto; unexpected async-pool-parse, blaze-sync-fmt, blaze-time-math, blaze-trace-math; wrong async-core-math=2.7.7 (expected 2.8.3); blaze-io-parse=1.4.3 (expected 1.4.4); blaze-serde-crypto=1.4.0 (expected 2.0.0); canvas-math-core=0.7.3 (expected 0.7.12)",
+      "id": "performance/11-1392pkg-28s",
+      "passed": false,
+      "seconds": 8.837
+    }
+  ],
+  "score": 0.73,
+  "seed": "adversary-2",
+  "total": 100
+}

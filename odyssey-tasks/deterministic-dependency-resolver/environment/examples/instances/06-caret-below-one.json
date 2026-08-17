@@ -1,0 +1,14 @@
+{
+  "root": {
+    "dependencies": {
+      "jasper-fmt": "^0.4.2"
+    }
+  },
+  "packages": {
+    "jasper-fmt": {
+      "0.4.2": {},
+      "0.4.9": {},
+      "0.5.0": {}
+    }
+  }
+}

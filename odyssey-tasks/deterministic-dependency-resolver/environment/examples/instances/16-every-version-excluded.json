@@ -1,0 +1,21 @@
+{
+  "root": {
+    "dependencies": {
+      "verdant-cli": "*"
+    }
+  },
+  "packages": {
+    "verdant-cli": {
+      "1.0.0": {
+        "marble-core": "<1.0.0"
+      },
+      "1.1.0": {
+        "marble-core": ">2.0.0"
+      }
+    },
+    "marble-core": {
+      "1.0.0": {},
+      "2.0.0": {}
+    }
+  }
+}

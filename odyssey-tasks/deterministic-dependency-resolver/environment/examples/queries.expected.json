@@ -1,0 +1,171 @@
+{
+  "status": "ok",
+  "answers": [
+    {
+      "id": "q00",
+      "ok": true
+    },
+    {
+      "id": "q01",
+      "ok": false
+    },
+    {
+      "id": "q02",
+      "ok": false
+    },
+    {
+      "id": "q03",
+      "ok": false
+    },
+    {
+      "id": "q04",
+      "ok": true
+    },
+    {
+      "id": "q05",
+      "ok": false
+    },
+    {
+      "id": "q06",
+      "ok": true
+    },
+    {
+      "id": "q07",
+      "ok": false
+    },
+    {
+      "id": "q08",
+      "result": -1
+    },
+    {
+      "id": "q09",
+      "result": 1
+    },
+    {
+      "id": "q10",
+      "result": -1
+    },
+    {
+      "id": "q11",
+      "result": -1
+    },
+    {
+      "id": "q12",
+      "result": -1
+    },
+    {
+      "id": "q13",
+      "ok": true
+    },
+    {
+      "id": "q14",
+      "ok": true
+    },
+    {
+      "id": "q15",
+      "ok": false
+    },
+    {
+      "id": "q16",
+      "ok": false
+    },
+    {
+      "id": "q17",
+      "ok": false
+    },
+    {
+      "id": "q18",
+      "ok": true
+    },
+    {
+      "id": "q19",
+      "ok": false
+    },
+    {
+      "id": "q20",
+      "matches": true
+    },
+    {
+      "id": "q21",
+      "matches": false
+    },
+    {
+      "id": "q22",
+      "matches": true
+    },
+    {
+      "id": "q23",
+      "matches": false
+    },
+    {
+      "id": "q24",
+      "matches": false
+    },
+    {
+      "id": "q25",
+      "matches": true
+    },
+    {
+      "id": "q26",
+      "matches": false
+    },
+    {
+      "id": "q27",
+      "matches": true
+    },
+    {
+      "id": "q28",
+      "matches": false
+    },
+    {
+      "id": "q29",
+      "matches": false
+    },
+    {
+      "id": "q30",
+      "matches": true
+    },
+    {
+      "id": "q31",
+      "matches": true
+    },
+    {
+      "id": "q32",
+      "matches": false
+    },
+    {
+      "id": "q33",
+      "matches": true
+    },
+    {
+      "id": "q34",
+      "matches": false
+    },
+    {
+      "id": "q35",
+      "versions": [
+        "1.0.0",
+        "1.7.3"
+      ]
+    },
+    {
+      "id": "q36",
+      "versions": [
+        "1.0.0-alpha.1",
+        "1.0.0-alpha.2"
+      ]
+    },
+    {
+      "id": "q37",
+      "versions": [
+        "1.0.0-alpha",
+        "1.0.0-alpha.1",
+        "1.0.0-alpha.beta",
+        "1.0.0-beta.2",
+        "1.0.0-beta.11",
+        "1.0.0-rc.1",
+        "1.0.0"
+      ]
+    }
+  ]
+}

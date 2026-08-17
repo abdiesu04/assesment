@@ -1,0 +1,235 @@
+{
+  "queries": [
+    {
+      "kind": "version_valid",
+      "input": "2.10.3",
+      "id": "q00"
+    },
+    {
+      "kind": "version_valid",
+      "input": "2.10",
+      "id": "q01"
+    },
+    {
+      "kind": "version_valid",
+      "input": "2.010.3",
+      "id": "q02"
+    },
+    {
+      "kind": "version_valid",
+      "input": "2.10.3+sha.abc",
+      "id": "q03"
+    },
+    {
+      "kind": "version_valid",
+      "input": "2.10.3-rc.4",
+      "id": "q04"
+    },
+    {
+      "kind": "version_valid",
+      "input": "2.10.3-rc.04",
+      "id": "q05"
+    },
+    {
+      "kind": "version_valid",
+      "input": "2.10.3-0.hotfix",
+      "id": "q06"
+    },
+    {
+      "kind": "version_valid",
+      "input": "2.10.3-",
+      "id": "q07"
+    },
+    {
+      "kind": "compare",
+      "left": "2.0.0",
+      "right": "10.0.0",
+      "id": "q08"
+    },
+    {
+      "kind": "compare",
+      "left": "2.0.0",
+      "right": "2.0.0-rc.9",
+      "id": "q09"
+    },
+    {
+      "kind": "compare",
+      "left": "2.0.0-rc.9",
+      "right": "2.0.0-rc.10",
+      "id": "q10"
+    },
+    {
+      "kind": "compare",
+      "left": "2.0.0-rc",
+      "right": "2.0.0-rc.0",
+      "id": "q11"
+    },
+    {
+      "kind": "compare",
+      "left": "2.0.0-9",
+      "right": "2.0.0-alpha",
+      "id": "q12"
+    },
+    {
+      "kind": "constraint_valid",
+      "input": "^2.10.3",
+      "id": "q13"
+    },
+    {
+      "kind": "constraint_valid",
+      "input": ">=2.0.0, <3.0.0 || =4.0.0",
+      "id": "q14"
+    },
+    {
+      "kind": "constraint_valid",
+      "input": "^2.10",
+      "id": "q15"
+    },
+    {
+      "kind": "constraint_valid",
+      "input": ">2.0.0 <3.0.0",
+      "id": "q16"
+    },
+    {
+      "kind": "constraint_valid",
+      "input": "2.x",
+      "id": "q17"
+    },
+    {
+      "kind": "constraint_valid",
+      "input": "*",
+      "id": "q18"
+    },
+    {
+      "kind": "constraint_valid",
+      "input": ", ^1.0.0",
+      "id": "q19"
+    },
+    {
+      "kind": "matches",
+      "constraint": "^2.10.3",
+      "version": "2.99.0",
+      "id": "q20"
+    },
+    {
+      "kind": "matches",
+      "constraint": "^2.10.3",
+      "version": "3.0.0",
+      "id": "q21"
+    },
+    {
+      "kind": "matches",
+      "constraint": "^0.4.2",
+      "version": "0.4.9",
+      "id": "q22"
+    },
+    {
+      "kind": "matches",
+      "constraint": "^0.4.2",
+      "version": "0.5.0",
+      "id": "q23"
+    },
+    {
+      "kind": "matches",
+      "constraint": "^0.0.7",
+      "version": "0.0.8",
+      "id": "q24"
+    },
+    {
+      "kind": "matches",
+      "constraint": "~2.3.1",
+      "version": "2.3.99",
+      "id": "q25"
+    },
+    {
+      "kind": "matches",
+      "constraint": "~2.3.1",
+      "version": "2.4.0",
+      "id": "q26"
+    },
+    {
+      "kind": "matches",
+      "constraint": "*",
+      "version": "5.0.0",
+      "id": "q27"
+    },
+    {
+      "kind": "matches",
+      "constraint": "*",
+      "version": "5.0.0-rc.1",
+      "id": "q28"
+    },
+    {
+      "kind": "matches",
+      "constraint": ">=2.0.0",
+      "version": "3.0.0-rc.1",
+      "id": "q29"
+    },
+    {
+      "kind": "matches",
+      "constraint": ">=3.0.0-rc.1",
+      "version": "3.0.0-rc.2",
+      "id": "q30"
+    },
+    {
+      "kind": "matches",
+      "constraint": ">=3.0.0-rc.1",
+      "version": "3.0.0",
+      "id": "q31"
+    },
+    {
+      "kind": "matches",
+      "constraint": ">=3.0.0-rc.1",
+      "version": "3.1.0-rc.1",
+      "id": "q32"
+    },
+    {
+      "kind": "matches",
+      "constraint": ">=2.0.0, <3.0.0-rc.5",
+      "version": "3.0.0-rc.1",
+      "id": "q33"
+    },
+    {
+      "kind": "matches",
+      "constraint": "^1.0.0 || ^3.0.0",
+      "version": "2.5.0",
+      "id": "q34"
+    },
+    {
+      "kind": "filter",
+      "constraint": "^1.0.0",
+      "versions": [
+        "0.9.0",
+        "1.0.0",
+        "1.0.0-rc.1",
+        "1.7.3",
+        "2.0.0"
+      ],
+      "id": "q35"
+    },
+    {
+      "kind": "filter",
+      "constraint": ">=1.0.0-alpha.1, <1.0.0",
+      "versions": [
+        "1.0.0-alpha.1",
+        "1.0.0-alpha.2",
+        "1.0.0",
+        "0.9.9"
+      ],
+      "id": "q36"
+    },
+    {
+      "kind": "sort",
+      "versions": [
+        "1.0.0",
+        "1.0.0-rc.1",
+        "1.0.0-beta.11",
+        "1.0.0-beta.2",
+        "1.0.0-alpha.beta",
+        "1.0.0-alpha.1",
+        "1.0.0-alpha"
+      ],
+      "id": "q37"
+    }
+  ]
+}

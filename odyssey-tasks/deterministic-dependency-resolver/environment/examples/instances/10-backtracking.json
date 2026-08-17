@@ -1,0 +1,21 @@
+{
+  "root": {
+    "dependencies": {
+      "kestrel-app": "^2.0.0"
+    }
+  },
+  "packages": {
+    "kestrel-app": {
+      "2.0.0": {
+        "granite-net": "^1.0.0"
+      },
+      "2.1.0": {
+        "granite-net": "^5.0.0"
+      }
+    },
+    "granite-net": {
+      "1.0.0": {},
+      "1.3.0": {}
+    }
+  }
+}

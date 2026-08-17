@@ -1,0 +1,100 @@
+{
+  "conclusion": 8,
+  "steps": [
+    {
+      "clause": [
+        "+fluent-app@1.0.0"
+      ],
+      "constraint": "^1.0.0",
+      "dependency": "fluent-app",
+      "id": 0,
+      "kind": "root"
+    },
+    {
+      "clause": [
+        "+harbor-tool@1.0.0"
+      ],
+      "constraint": "^1.0.0",
+      "dependency": "harbor-tool",
+      "id": 1,
+      "kind": "root"
+    },
+    {
+      "clause": [
+        "-fluent-app@1.0.0",
+        "+indigo-shared@1.0.0"
+      ],
+      "constraint": "^1.0.0",
+      "dependency": "indigo-shared",
+      "id": 2,
+      "kind": "dependency",
+      "package": "fluent-app",
+      "version": "1.0.0"
+    },
+    {
+      "clause": [
+        "-harbor-tool@1.0.0",
+        "+indigo-shared@2.0.0"
+      ],
+      "constraint": "^2.0.0",
+      "dependency": "indigo-shared",
+      "id": 3,
+      "kind": "dependency",
+      "package": "harbor-tool",
+      "version": "1.0.0"
+    },
+    {
+      "clause": [
+        "-indigo-shared@1.0.0",
+        "-indigo-shared@2.0.0"
+      ],
+      "id": 4,
+      "kind": "unique",
+      "package": "indigo-shared",
+      "versions": [
+        "1.0.0",
+        "2.0.0"
+      ]
+    },
+    {
+      "clause": [
+        "-harbor-tool@1.0.0",
+        "-indigo-shared@1.0.0"
+      ],
+      "id": 5,
+      "kind": "resolve",
+      "left": 3,
+      "pivot": "indigo-shared@2.0.0",
+      "right": 4
+    },
+    {
+      "clause": [
+        "-fluent-app@1.0.0",
+        "-harbor-tool@1.0.0"
+      ],
+      "id": 6,
+      "kind": "resolve",
+      "left": 2,
+      "pivot": "indigo-shared@1.0.0",
+      "right": 5
+    },
+    {
+      "clause": [
+        "-fluent-app@1.0.0"
+      ],
+      "id": 7,
+      "kind": "resolve",
+      "left": 1,
+      "pivot": "harbor-tool@1.0.0",
+      "right": 6
+    },
+    {
+      "clause": [],
+      "id": 8,
+      "kind": "resolve",
+      "left": 0,
+      "pivot": "fluent-app@1.0.0",
+      "right": 7
+    }
+  ]
+}

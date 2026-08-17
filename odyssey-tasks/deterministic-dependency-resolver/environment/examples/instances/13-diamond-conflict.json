@@ -1,0 +1,24 @@
+{
+  "root": {
+    "dependencies": {
+      "fluent-app": "^1.0.0",
+      "harbor-tool": "^1.0.0"
+    }
+  },
+  "packages": {
+    "fluent-app": {
+      "1.0.0": {
+        "indigo-shared": "^1.0.0"
+      }
+    },
+    "harbor-tool": {
+      "1.0.0": {
+        "indigo-shared": "^2.0.0"
+      }
+    },
+    "indigo-shared": {
+      "1.0.0": {},
+      "2.0.0": {}
+    }
+  }
+}

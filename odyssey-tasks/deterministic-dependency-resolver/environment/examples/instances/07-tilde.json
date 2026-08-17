@@ -1,0 +1,14 @@
+{
+  "root": {
+    "dependencies": {
+      "lumen-time": "~2.3.1"
+    }
+  },
+  "packages": {
+    "lumen-time": {
+      "2.3.1": {},
+      "2.3.7": {},
+      "2.4.0": {}
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "root": {
+    "dependencies": {
+      "nimbus-io": "*"
+    }
+  },
+  "packages": {
+    "nimbus-io": {
+      "1.0.0-rc.1": {}
+    }
+  }
+}

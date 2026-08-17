@@ -1,0 +1,12 @@
+{
+  "root": {
+    "dependencies": {
+      "ghost-lib": "^1.0.0"
+    }
+  },
+  "packages": {
+    "pebble-core": {
+      "1.0.0": {}
+    }
+  }
+}

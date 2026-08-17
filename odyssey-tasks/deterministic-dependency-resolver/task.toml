@@ -1,0 +1,47 @@
+[metadata]
+name = "deterministic-dependency-resolver"
+version = "1.0.0"
+summary = """
+Implement depsolve: a dependency resolver whose answer is pinned by a written
+preference order rather than by search order, and which must emit a
+machine-checkable resolution refutation when a registry has no solution.
+"""
+collection_family = "library_clone"
+task_family = "feature_development"
+verifier_family = "programmatic"
+difficulty = "hard"
+tags = [
+    "dependency-resolution",
+    "sat-solving",
+    "proof-checking",
+    "semantic-versioning",
+    "algorithms",
+    "performance",
+]
+languages = ["python"]
+
+[agent]
+# The rollout is sealed. The task needs no host: the registries it resolves are
+# synthesised locally and every dependency is baked into the image.
+network_mode = "none"
+instruction = "instruction.md"
+timeout_sec = 14400
+
+[verifier]
+# 100 independent checks; the score is the fraction that pass and 80 is the bar.
+# The corpora are synthesised at verification time, so grading needs no network
+# either.
+entrypoint = "tests/test.sh"
+network_mode = "none"
+timeout_sec = 3600
+
+[environment]
+# Image build only. The build installs pytest from PyPI; it degrades gracefully to
+# the grader's own runner if the build network is sealed.
+dockerfile = "environment/Dockerfile"
+build_context = "environment"
+network_mode = "open"
+cpus = 4
+memory_mb = 8192
+storage_mb = 16384
+gpus = 0

@@ -1,0 +1,19 @@
+{
+  "root": {
+    "dependencies": {
+      "yarrow-cli": "=1.1.0"
+    }
+  },
+  "packages": {
+    "yarrow-cli": {
+      "1.0.0": {},
+      "1.1.0": {
+        "bright-extra": "^1.0.0"
+      }
+    },
+    "bright-extra": {
+      "1.0.0": {},
+      "1.4.0": {}
+    }
+  }
+}

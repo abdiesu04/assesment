@@ -1,0 +1,29 @@
+{
+  "root": {
+    "dependencies": {
+      "alpha-sched": "^1.0.0"
+    }
+  },
+  "packages": {
+    "alpha-sched": {
+      "1.0.0": {
+        "blaze-pool": "^1.0.0"
+      },
+      "1.1.0": {
+        "blaze-pool": "^2.0.0"
+      }
+    },
+    "blaze-pool": {
+      "1.0.0": {
+        "cobalt-sync": "~1.0.0"
+      },
+      "2.0.0": {
+        "cobalt-sync": "~3.0.0"
+      }
+    },
+    "cobalt-sync": {
+      "1.0.0": {},
+      "1.0.5": {}
+    }
+  }
+}

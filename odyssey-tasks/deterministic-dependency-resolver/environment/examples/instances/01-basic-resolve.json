@@ -1,0 +1,22 @@
+{
+  "root": {
+    "dependencies": {
+      "ripple-http": "^1.0.0"
+    }
+  },
+  "packages": {
+    "ripple-http": {
+      "1.0.0": {
+        "sable-json": "^2.0.0"
+      },
+      "1.2.0": {
+        "sable-json": "^2.1.0"
+      }
+    },
+    "sable-json": {
+      "2.0.0": {},
+      "2.1.0": {},
+      "3.0.0": {}
+    }
+  }
+}

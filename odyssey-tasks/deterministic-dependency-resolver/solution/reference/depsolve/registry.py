@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from .constraints import Constraint, InvalidConstraint, parse_constraint
+from .constraints import InvalidConstraint, parse_constraint
 from .semver import InvalidVersion, Version
 
 __all__ = ["InvalidInstance", "Package", "Instance", "load_instance"]

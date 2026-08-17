@@ -161,8 +161,9 @@ headroom is for the agent's own experiments, and the CPU count matters only in t
 performance channel measures a conforming implementation on the same machine in the same run, so
 the budget cannot be skewed by how fast the host is.
 
-Verified end to end in this image layout: the reference solution scores 100/100 in 103 seconds of
-verifier time; the untouched starting state scores 0/100.
+Verified end to end in this image layout: the reference solution scores 100/100 on four
+independent corpus seeds, in 103 to 115 seconds of verifier time; the untouched starting state
+scores 0/100.
 ```
 
 ---
@@ -184,8 +185,8 @@ flawed implementations against the real verifier.
    assignment; it is an optimisation over satisfying assignments, and the only tractable route is
    an outer loop that asks a complete solver "does the committed prefix plus this value still
    admit a solution?" for each package in turn. An implementation that returns a valid solution
-   found by ordinary newest-first search scores 76/100 - it fails every timed instance and half
-   the medium registries. Walking the names in the wrong order scores 70/100.
+   found by ordinary newest-first search scores 77/100 - it fails every timed registry and six of
+   the twenty medium ones. Walking the names in the wrong order scores 73/100.
 
 2. The prerelease gate is a rule with counterintuitive consequences. Making it per intersection
    and after expansion means `*` matches no prerelease at all, `<2.0.0` excludes `2.0.0-rc.1`
@@ -195,8 +196,8 @@ flawed implementations against the real verifier.
    globally once any appear - is wrong. The graded registries plant an unfinished version just
    above each package's newest release, which no constraint can name and every gate-ignoring
    implementation happily selects, so the rule is checked through resolution as well as directly.
-   An implementation identical to the reference except that it ignores the gate scores well under
-   the bar.
+   An implementation identical to the reference except that it ignores the gate scores 58/100,
+   losing ground in five channels at once.
 
 3. The refutation has to be a real derivation. The verifier re-derives every axiom from the
    registry - it checks that the cited dependency exists, that the constraint string matches byte
@@ -206,7 +207,7 @@ flawed implementations against the real verifier.
    fast is the same computation, but only if the solver records, for each dead end, which clauses
    forced it, and resolves the conflict back to its decisions. A model that writes a resolver first
    and bolts on explanation later has to restructure its search. Correct verdicts with a stub proof
-   score 66/100.
+   score 61/100.
 
 4. Scale punishes the straightforward version of the right algorithm. The timed channel uses
    registries of 700 to 1500 packages and 4 to 11 versions each, with closures of a few hundred
@@ -286,7 +287,7 @@ each name in turn yields the unique greatest solution, provided each feasibility
 answered by a complete solver. Closure exactness then comes for free - an unsupported package could
 be dropped, which would be lexicographically better, so the greatest solution never contains one.
 
-Evidence the oracle reaches full reward: 100/100 on two independent corpus seeds, in 103 and 111
+Evidence the oracle reaches full reward: 100/100 on four independent corpus seeds, in 103 to 115
 seconds of verifier time. Independently of the harness, the reference agrees with an exhaustive
 enumerator that shares no code with it on 32,000 generated registries (small and 9-to-20 package),
 and on all 20 hand-built registries and 75 hand-written query expectations.
@@ -346,8 +347,11 @@ each, the verifier first runs the sealed reference as a subprocess and times it,
 candidate the same way; the check passes only if the answer equals the reference's canonical
 solution and the candidate's wall time is within max(8s, 4 x reference). Measuring the reference in
 the same container during the same run makes the budget independent of host speed, which an
-absolute constant cannot be. Instances whose reference time exceeds 14s are discarded during
-corpus construction so the verifier's own budget stays predictable.
+absolute constant cannot be. Generated registries have a long runtime tail - over 40 samples the
+reference needed a median of 4.1s, a p90 of 9.2s and a maximum of 18.3s - so any instance on which
+it exceeds 14 seconds, or does not finish within 20, is discarded during corpus construction rather
+than graded. That keeps the verifier's own budget predictable and the timing bound meaningful; a
+reference that *exits non-zero* is treated as a grader fault instead.
 
 robustness (8 checks). The section 8 contract: malformed JSON, an invalid version in the registry,
 an invalid constraint, and a package named `root` must each be rejected with exit 2 and
@@ -366,12 +370,21 @@ measured in the same container. Every graded input is synthesised at verificatio
 it can be memorised, and the visible suite in /app exercises the same contract on different data
 so the agent can self-check without seeing a graded case.
 
-Discrimination measured against the real verifier: reference 100/100; untouched skeleton 0/100;
-a resolver returning any valid solution instead of the canonical one 76/100; the same lexicographic
-loop over names in the wrong order 70/100; correct verdicts with a stub proof 66/100; a program
-that always claims unsatisfiability with a fabricated proof 0/100; the reference with the
-prerelease gate removed - which passed at 90/100 before the gate traps and the denser gate queries
-described above were added - now scores below the bar.
+Discrimination measured against the real verifier, the flawed implementations all scored on one
+shared corpus seed:
+
+  reference (oracle)                             100/100  on four independent seeds
+  untouched skeleton (nop)                         0/100
+  returns any valid solution, not the canonical   77/100  performance 0/12, medium 14/20
+  right loop, package names in the wrong order    73/100  performance 0/12, medium 11/20
+  correct verdicts, stub refutation               61/100  unsat_proofs 0/20, small 7/15
+  prerelease gate removed                         58/100  five channels lose ground
+  always claims unsatisfiable, fabricated proof    0/100
+
+The gate-removed implementation scored 90/100 against an earlier version of this verifier, which is
+why the registries now plant an unfinished version above each package's newest release and why a
+quarter of the range queries and almost all of the third query tier probe the gate. Every remaining
+near-miss lands at 77 or below against a bar of 80.
 ```
 
 ---
@@ -455,13 +468,13 @@ byte for byte, and the clause must be exactly the versions the specified matchin
 recomputes every resolution step from its parents, and requires the conclusion's clause to be
 empty. Declared clauses are compared against recomputed ones, so a proof cannot smuggle in a
 convenient clause. Measured: a program that always answers `unsatisfiable` with a fabricated
-one-step proof scores 0/100; the reference with proof emission replaced by a stub scores 66/100.
+one-step proof scores 0/100; the reference with proof emission replaced by a stub scores 61/100.
 
 Returning any valid solution rather than the canonical one. Comparison is exact equality against
 ground truth, so a merely valid answer fails. Satisfiable small instances are filtered to those
 with at least two solutions, so the channel genuinely distinguishes the two behaviours. Measured:
-a resolver returning the first solution its search finds scores 76/100, and one that runs the right
-lexicographic loop over package names in the wrong order scores 70/100.
+a resolver returning the first solution its search finds scores 77/100, and one that runs the right
+lexicographic loop over package names in the wrong order scores 73/100.
 
 Padding the answer. Section 5 requires the solution to be exactly the root's closure, and the
 checker compares the whole mapping, so adding a package whose constraints happen to hold - or
@@ -472,8 +485,9 @@ Approximate version matching. The registries plant an unfinished version just ab
 newest release. No constraint in the registry can name a prerelease of that core, so the gate keeps
 it out of every correct answer and it changes no expected result - but ranges like `^1.0.0` and `*`
 cover it on precedence alone, so an implementation that treats prereleases as ordinary versions
-selects it and fails. That is on top of the dedicated gate tier in the semantics channel. This
-combination is what stopped a gate-ignoring implementation that previously scored 90/100.
+selects it and fails. That is on top of the dedicated gate tier in the semantics channel and the
+prerelease candidates mixed into the range tier. Measured: a gate-ignoring implementation scored
+90/100 against an earlier version of this verifier and scores 58/100 against this one.
 
 Brute force. Enumerating assignments is correct on the small channel and hopeless on the timed one:
 700 to 1500 packages with 4 to 11 versions each. The budget is max(8s, 4 x reference) with the

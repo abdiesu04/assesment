@@ -66,15 +66,22 @@ cp -r deterministic-dependency-resolver/environment /tmp/app-nop
 
 ## Measured results
 
-| implementation | score | notes |
+| implementation | score | where it loses |
 | --- | --- | --- |
-| reference (oracle) | 100/100 | 103s and 111s of verifier time on two seeds |
+| reference (oracle) | **100/100** | nothing; 103-115s of verifier time on four seeds |
 | untouched skeleton (nop) | 0/100 | every channel at its floor |
-| returns any valid solution | 77/100 | loses every timed registry and half the medium ones |
-| right loop, wrong name order | 70/100 | |
-| correct verdicts, stub proof | 66/100 | the whole proof channel plus unsatisfiable instances |
-| always claims unsatisfiable | 0/100 | |
-| prerelease gate removed | see `SUBMISSION.md` | 90/100 before gate traps were added, below the bar after |
+| returns any valid solution, not the canonical one | 77/100 | performance 0/12, medium 14/20, small 12/15 |
+| right lexicographic loop, wrong name order | 73/100 | performance 0/12, medium 11/20 |
+| correct verdicts, stub refutation | 61/100 | unsat_proofs 0/20, small 7/15 |
+| prerelease gate removed | 58/100 | five channels; was 90/100 before the gate traps |
+| always claims unsatisfiable, fabricated proof | 0/100 | everything |
+
+The bar is 80, so every measured near-miss fails. The gate-removed row is why the generated
+registries plant an unfinished version just above each package's newest release: no constraint can
+name it, so it changes no correct answer, and an implementation that matches prereleases by
+precedence alone selects it.
 
 Beyond the harness, the reference agrees with the independent exhaustive enumerator on 32,000
 generated registries and on all 20 hand-built registries and 75 hand-written query expectations.
+Over 40 samples of the timed family the reference needs a median of 4.1s, a p90 of 9.2s and a
+maximum of 18.3s; instances past 14s are discarded during corpus construction rather than graded.

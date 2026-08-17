@@ -59,18 +59,52 @@ print("structure ok: required paths present, task.toml parses, instruction.md is
 PY
 
 mkdir -p "$OUT_DIR"
-BUNDLE="$OUT_DIR/deterministic-dependency-resolver.zip"
-rm -f "$BUNDLE"
-(cd "$TASK_DIR/.." && zip -q -r -X "$BUNDLE" "$(basename "$TASK_DIR")" \
-    -x '*/__pycache__/*' -x '*.pyc' -x '*.DS_Store')
 
-echo "wrote $BUNDLE"
-python3 - "$BUNDLE" <<'PY'
+# The upload form names the required paths root-relative (task.toml, instruction.md,
+# environment/, tests/, solution/), so the archive to upload puts them at the root.
+# The variant that wraps them in a task directory is kept alongside it in case an
+# inspector expects the directory form instead.
+BUNDLE="$OUT_DIR/deterministic-dependency-resolver.zip"
+NESTED="$OUT_DIR/deterministic-dependency-resolver-nested.zip"
+rm -f "$BUNDLE" "$NESTED"
+(cd "$TASK_DIR" && zip -q -r -X "$BUNDLE" . \
+    -x '*__pycache__/*' -x '*.pyc' -x '*.DS_Store' -x './odyssey_report.json')
+(cd "$TASK_DIR/.." && zip -q -r -X "$NESTED" "$(basename "$TASK_DIR")" \
+    -x '*__pycache__/*' -x '*.pyc' -x '*.DS_Store')
+
+python3 - "$BUNDLE" "$NESTED" <<'PY'
 import sys
 import zipfile
 
-with zipfile.ZipFile(sys.argv[1]) as archive:
-    names = archive.namelist()
-    total = sum(info.file_size for info in archive.infolist())
-print("%d entries, %.1f KiB uncompressed" % (len(names), total / 1024))
+REQUIRED = (
+    "task.toml",
+    "instruction.md",
+    "environment/Dockerfile",
+    "tests/test.sh",
+    "solution/solve.sh",
+)
+
+for path in sys.argv[1:]:
+    with zipfile.ZipFile(path) as archive:
+        names = [name.lstrip("./") for name in archive.namelist()]
+        total = sum(info.file_size for info in archive.infolist())
+        roots = {name.split("/", 1)[0] for name in names if name}
+        prefix = "" if "task.toml" in names else sorted(roots)[0] + "/"
+        missing = [name for name in REQUIRED if prefix + name not in names]
+        junk = [name for name in names if "__pycache__" in name or name.endswith(".pyc")]
+    label = "root-level" if not prefix else "nested under %s" % prefix
+    print(
+        "%s: %s, %d entries, %.1f KiB uncompressed%s%s"
+        % (
+            path.rsplit("/", 1)[-1],
+            label,
+            len(names),
+            total / 1024,
+            "" if not missing else "; MISSING %s" % ", ".join(missing),
+            "" if not junk else "; %d stray build artefacts" % len(junk),
+        )
+    )
+    if missing or junk:
+        raise SystemExit("bundle %s is not shippable" % path)
 PY
+echo "upload $BUNDLE"

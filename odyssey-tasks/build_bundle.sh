@@ -60,52 +60,12 @@ PY
 
 mkdir -p "$OUT_DIR"
 
-# Inspection wants the required paths inside a single task directory, the way the
-# authoring guide's tree shows them, and rejects an archive that puts them at the
-# root ("required file missing", 17 Aug 2026). The nested archive is therefore the
-# one to upload; the flat one is kept only as a fallback.
-BUNDLE="$OUT_DIR/deterministic-dependency-resolver-nested.zip"
-FLAT="$OUT_DIR/deterministic-dependency-resolver-flat.zip"
-rm -f "$BUNDLE" "$FLAT" "$OUT_DIR/deterministic-dependency-resolver.zip"
-(cd "$TASK_DIR/.." && zip -q -r -X "$BUNDLE" "$(basename "$TASK_DIR")" \
-    -x '*__pycache__/*' -x '*.pyc' -x '*.DS_Store' -x '*/odyssey_report.json')
-(cd "$TASK_DIR" && zip -q -r -X "$FLAT" . \
-    -x '*__pycache__/*' -x '*.pyc' -x '*.DS_Store' -x './odyssey_report.json')
-
-python3 - "$BUNDLE" "$FLAT" <<'PY'
-import sys
-import zipfile
-
-REQUIRED = (
-    "task.toml",
-    "instruction.md",
-    "environment/Dockerfile",
-    "tests/test.sh",
-    "solution/solve.sh",
-)
-
-for path in sys.argv[1:]:
-    with zipfile.ZipFile(path) as archive:
-        names = [name.lstrip("./") for name in archive.namelist()]
-        total = sum(info.file_size for info in archive.infolist())
-        roots = {name.split("/", 1)[0] for name in names if name}
-        prefix = "" if "task.toml" in names else sorted(roots)[0] + "/"
-        missing = [name for name in REQUIRED if prefix + name not in names]
-        junk = [name for name in names if "__pycache__" in name or name.endswith(".pyc")]
-    label = "root-level" if not prefix else "nested under %s" % prefix
-    print(
-        "%s: %s, %d entries, %.1f KiB uncompressed%s%s"
-        % (
-            path.rsplit("/", 1)[-1],
-            label,
-            len(names),
-            total / 1024,
-            "" if not missing else "; MISSING %s" % ", ".join(missing),
-            "" if not junk else "; %d stray build artefacts" % len(junk),
-        )
-    )
-    if missing or junk:
-        raise SystemExit("bundle %s is not shippable" % path)
-PY
-echo "upload $BUNDLE"
-echo "(fallback, root-level layout: $FLAT)"
+# Packing is delegated to pack.py, which writes the archives with Python's zipfile
+# rather than the zip(1) tool: file entries only, no dot files, fixed timestamps,
+# explicit permission bits, and a re-read of each archive afterwards. It prints a
+# SHA-256 per archive so the file that reaches the quarantine bucket can be checked
+# against the file that was built. Both layouts are written because inspection has
+# rejected each of them once with "required file missing" while demonstrably
+# containing all five required paths.
+rm -f "$OUT_DIR"/deterministic-dependency-resolver*.zip
+python3 "$ROOT/pack.py"
